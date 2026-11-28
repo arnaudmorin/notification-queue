@@ -9,6 +9,7 @@ Usage: cat some_fifo | ./push_to_notifications.py
 """
 
 import argparse
+import json
 import logging
 import shlex
 import sys
@@ -45,7 +46,10 @@ def main():
         data = shlex.split(line)
         data_str = " ".join(data)
         if args.force_link:
-            data_str = "xdg-open " + data_str
+            data_str = json.dumps({"open": data_str})
+        else:
+            # A text, whatever it contains, is never taken for a link
+            data_str = json.dumps({"text": data_str})
         send(args.password, data_str, args.server, args.queue)
 
 
