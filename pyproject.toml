@@ -9,7 +9,7 @@ readme = "README.md"
 [tool.poetry.dependencies]
 python = "^3.10"
 Flask = "^3.0.3"
-flask-socketio = "^5.3.7"
+flask-socketio = "^5.7.2"
 
 [tool.poetry.scripts]
 notification-queue = "notification_queue.main:main"

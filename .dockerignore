@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+**/__pycache__
+**/*.pyc
+.venv
+venv
+.env
+*.egg-info
+dist
+build
+systemd
